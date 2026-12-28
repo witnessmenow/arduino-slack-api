@@ -138,10 +138,9 @@ SlackProfile ArduinoSlack::setCustomStatus(const char *text, const char *emoji, 
 #endif
             JsonObject profileObj = doc["profile"];
 
-            profile.displayName = (char *)profileObj["display_name"].as<char *>();
-            profile.statusText = (char *)profileObj["status_text"].as<char *>();
-            profile.statusEmoji = (char *)profileObj["status_emoji"].as<char *>();
-
+            profile.displayName = (char *)profileObj["display_name"].as<const char *>();
+            profile.statusText = (char *)profileObj["status_text"].as<const char *>();
+            profile.statusEmoji = (char *)profileObj["status_emoji"].as<const char *>();
             profile.statusExpiration = profileObj["status_expiration"].as<int>();
 
             profile.error = false;
